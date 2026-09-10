@@ -1,7 +1,36 @@
+# Dependencies and machine-specific tooling
 node_modules/
-dist/
 .tools/
+
+# Build output and caches
+dist/
+.vite/
 *.tsbuildinfo
+coverage/
+
+# Environment configuration (keep shareable templates)
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.sample
+!.env.template
 *.local
-.DS_Store
+
+# Logs
+*.log
 npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local editor files
+.idea/
+*.swp
+*.swo
+*~
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini

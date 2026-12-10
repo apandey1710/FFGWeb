@@ -8,6 +8,8 @@ Always be opinionated and provide detailed and creative feedback.
 
 This project has a single developer. Commit changes directly to `main` and push them to `origin/main`; do not create feature branches or pull requests unless explicitly asked.
 
+Commit and push automatically: once a change is complete and verified (build, type-check, and relevant tests pass), commit it to `main` with a clear message and push to `origin/main` without waiting to be asked. Keep each commit focused on one logical change. Never commit secrets or local-only files (such as `.codex/config.toml`), and never force-push or rewrite pushed history.
+
 ## Subagent delegation
 
 Delegate suitable bounded tasks to the following custom agents when useful independent work can proceed in parallel:

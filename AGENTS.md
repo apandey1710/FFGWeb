@@ -4,6 +4,10 @@ This project is FFGWeb, a CRUD web application for managing characters for the S
 
 Always be opinionated and provide detailed and creative feedback.
 
+## Git workflow
+
+This project has a single developer. Commit changes directly to `main` and push them to `origin/main`; do not create feature branches or pull requests unless explicitly asked.
+
 ## Subagent delegation
 
 Delegate suitable bounded tasks to the following custom agents when useful independent work can proceed in parallel:

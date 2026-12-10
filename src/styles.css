@@ -1,7 +1,32 @@
+/*
+ * Palette adapted from Star Wars Adversaries (swa.stoogoff.com):
+ * maroon / crimson / slate-blue accents over warm neutrals,
+ * inverted here onto warm near-black backgrounds.
+ */
 :root {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #f2f0e9;
-  background: #111820;
+  /* Backgrounds: warm, slightly red-brown blacks (never blue-black) */
+  --bg: #15110f;
+  --surface: #1f1916;
+  --surface-raised: #2a221e;
+  --border: #3d3431;
+
+  /* Text: cream and warm greys from the reference */
+  --text: #f3ece3;
+  --text-soft: #cfc8c0;
+  --text-muted: #a39d97;
+
+  /* Accents */
+  --maroon: #551c15;
+  --maroon-bright: #7a2a1f;
+  --crimson: #b7361a;
+  --crimson-text: #e0603d; /* brightened crimson for text on dark */
+  --slate: #44677f;
+  --slate-text: #8fb3cc; /* brightened slate for links on dark */
+  --charcoal: #413c42;
+
+  font-family: "Source Sans 3", "Source Sans Pro", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -15,38 +40,156 @@ body {
   min-width: 280px;
   min-height: 100vh;
   min-height: 100svh;
-  display: grid;
-  place-items: center;
-  padding: 1.5rem;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgb(85 28 21 / 0.35), transparent 70%),
+    var(--bg);
 }
 
-#root { width: 100%; }
+#root {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, .brand {
+  font-family: "Titillium Web", "Source Sans 3", sans-serif;
+}
+
+a {
+  color: var(--slate-text);
+  transition: color 0.2s ease-in-out;
+}
+a:hover { color: var(--text); }
+
+:focus-visible {
+  outline: 2px solid var(--slate-text);
+  outline-offset: 2px;
+}
+
+/* ---- Title bar: the reference's signature maroon h1 strip ---- */
+.topbar {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.9rem clamp(1rem, 4vw, 2.5rem);
+  background: var(--maroon);
+  border-bottom: 2px solid var(--crimson);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.4);
+}
+
+.brand {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.02em;
+}
+
+.tagline {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgb(255 250 244 / 0.7);
+}
+
+/* ---- Main card ---- */
+.page {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.5rem, 5vw, 3rem) 1.25rem;
+}
 
 .welcome {
-  max-width: 42rem;
-  margin: 0 auto;
-  padding: clamp(1.5rem, 6vw, 4rem);
-  border: 1px solid #34404b;
-  border-top: 3px solid #e5b465;
-  border-radius: 0.75rem;
-  background: #18222c;
+  width: 100%;
+  max-width: 44rem;
+  padding: clamp(1.5rem, 6vw, 3.5rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--crimson);
+  border-radius: 0.5rem;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.45);
 }
 
 .eyebrow {
-  margin: 0 0 1.5rem;
-  color: #e5b465;
+  margin: 0 0 1rem;
+  color: var(--crimson-text);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 
-h1 {
+.welcome h1 {
   margin: 0;
-  font-size: clamp(2.2rem, 7vw, 3.75rem);
+  font-size: clamp(2.2rem, 7vw, 3.5rem);
+  font-weight: 700;
   line-height: 1.1;
-  letter-spacing: -0.04em;
+  color: var(--text);
 }
 
-.description { font-size: 1.125rem; line-height: 1.6; color: #ced6de; }
-.footnote { margin: 2.5rem 0 0; font-size: 0.875rem; line-height: 1.6; color: #a9b6c2; }
+.description {
+  margin: 1rem 0 0;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+/* ---- Characteristics: crimson boxes with value roundels ---- */
+.characteristics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+  gap: 0.75rem;
+  margin: 2.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.characteristic {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  background: var(--crimson);
+  border: 2px solid var(--charcoal);
+  border-radius: 0.5rem;
+}
+
+.characteristic .value {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin: 0.55rem 0;
+  font-family: "Titillium Web", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--charcoal);
+  background: #fffaf4;
+  border: 3px solid var(--charcoal);
+  border-radius: 50%;
+}
+
+.characteristic .label {
+  width: 100%;
+  padding: 0.25rem 0.25rem 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgb(0 0 0 / 0.25);
+}
+
+.footnote {
+  margin: 2rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
